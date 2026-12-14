@@ -12,7 +12,6 @@ def test_language_images_defined():
     assert "python" in PodmanRunner.LANGUAGE_IMAGES
     assert "c" in PodmanRunner.LANGUAGE_IMAGES
     assert "cpp" in PodmanRunner.LANGUAGE_IMAGES
-    assert "java" in PodmanRunner.LANGUAGE_IMAGES
 
 
 def test_free_port_in_range():

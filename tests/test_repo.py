@@ -130,7 +130,7 @@ async def test_submission_repo_get_running_by_user(db_session):
     await repo.create({
         "user_id": user_id,
         "task_id": task_id,
-        "language": "java",
+        "language": "c++",
         "project_name": "Pending project",
         "status": "pending"
     })

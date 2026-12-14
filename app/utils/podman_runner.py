@@ -15,8 +15,7 @@ class PodmanRunner:
     LANGUAGE_IMAGES = {
         "c": "gcc:latest",
         "cpp": "gcc:latest",
-        "python": "python:3.11-slim",
-        "java": "openjdk:17-slim"
+        "python": "python:3.11-slim"
     }
     
     LANGUAGE_COMMANDS = {
@@ -61,21 +60,6 @@ class PodmanRunner:
                 echo "COMPILATION_ERROR"
                 exit 1
             fi
-        """,
-        "java": """
-            cd /workspace
-            find . -maxdepth 3 -name "*.java" -type f -exec javac {} + 2>&1
-            if [ $? -ne 0 ]; then
-                echo "COMPILATION_ERROR"
-                exit 1
-            fi
-            MAIN_CLASS=$(find . -name "*.class" -type f | head -n 1 | sed 's|./||' | sed 's|.class$||')
-            if [ -z "$MAIN_CLASS" ]; then
-                echo "ERROR: No Java class found"
-                exit 1
-            fi
-            echo "Running: $MAIN_CLASS"
-            java "$MAIN_CLASS"
         """
     }
     

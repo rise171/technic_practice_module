@@ -7,7 +7,7 @@ from app.core.database import get_db
 from app.models.user import User
 from app.schemas.submission import SubmissionResponse
 from app.services.submission_service import SubmissionService
-from app.api.deps import require_student, require_instructor, require_admin, get_arq_pool
+from app.api.deps import require_student, require_instructor, require_admin, get_arq_pool, require_student_or_instructor
 
 router = APIRouter(prefix="/submissions", tags=["submissions"])
 

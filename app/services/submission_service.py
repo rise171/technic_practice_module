@@ -32,7 +32,7 @@ class SubmissionService:
         if not task or task.status != TaskStatus.ACTIVE:
             raise HTTPException(status_code=404 if not task else 400, detail="Task not found or inactive")
 
-        supported_languages = ["c", "cpp", "python", "java"]
+        supported_languages = ["c", "cpp", "python"]
         if language not in supported_languages:
             raise HTTPException(400, f"Unsupported language. Supported: {', '.join(supported_languages)}")
 
@@ -78,7 +78,7 @@ class SubmissionService:
             "project_name": task.title, "task_id": task.id,
             "run_command": run_cmd or self._auto_run_cmd(language, main_file)
         }
-        if compile_cmd or language in ["c", "cpp", "java"]:
+        if compile_cmd or language in ["c", "cpp"]:
             manifest["compile_command"] = compile_cmd or self._auto_compile_cmd(language, main_file)
         if deps:
             manifest["dependencies"] = [d.strip() for d in deps.split(",") if d.strip()]
@@ -308,12 +308,12 @@ class SubmissionService:
 
     @staticmethod
     def _auto_run_cmd(lang, file):
-        cmds = {"python": f"python3 {file}", "c": "./main", "cpp": "./main", "java": f"java {file.replace('.java','')}"}
+        cmds = {"python": f"python3 {file}", "c": "./main", "cpp": "./main"}
         return cmds.get(lang, "")
 
     @staticmethod
     def _auto_compile_cmd(lang, file):
-        cmds = {"c": f"gcc -o /tmp/main {file} -lm", "cpp": f"g++ -o /tmp/main {file} -lm", "java": f"javac {file}"}
+        cmds = {"c": f"gcc -o /tmp/main {file} -lm", "cpp": f"g++ -o /tmp/main {file} -lm"}
         return cmds.get(lang, "")
 
     async def get_submission(self, submission_id: str, current_user: User):
