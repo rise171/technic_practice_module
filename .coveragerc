@@ -1,0 +1,29 @@
+[run]
+branch = True
+omit =
+    */app/__init__.py
+    */app/core/__init__.py
+    */app/models/__init__.py
+    */app/schemas/__init__.py
+    */app/workers/__init__.py
+    */app/workers/worker.py
+    */app/main.py
+    */app/models/*
+    */app/schemas/*
+    */app/core/lifespan.py
+    */app/core/database.py
+    */app/core/config.py
+
+[report]
+# Игнорируем пустые строки и строки с комментариями
+exclude_lines =
+    pragma: no cover
+    def __repr__
+    raise NotImplementedError
+    if __name__ == .__main__.:
+    if TYPE_CHECKING:
+    class .*\bProtocol\):
+    @abc.abstractmethod
+
+# Показывать в терминале, какие именно строки не покрыты
+show_missing = True
